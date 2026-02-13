@@ -1,0 +1,677 @@
+{
+  "timestamp": "2026-02-13T12:44:43.033656",
+  "reference": {
+    "path": "/tmp/vmaf_job_797e63ff-09f5-42f6-9d4b-7abbf4da33ce/original.mp4",
+    "info": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24.0,
+      "duration": 183.958333,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "bitrate": 34992224
+    }
+  },
+  "distorted": {
+    "path": "/tmp/vmaf_job_797e63ff-09f5-42f6-9d4b-7abbf4da33ce/480p-h265-0.4mbps.mp4",
+    "info": {
+      "width": 480,
+      "height": 854,
+      "fps": 24.0,
+      "duration": 183.978,
+      "codec": "hevc",
+      "pix_fmt": "yuv420p",
+      "bitrate": 544817
+    }
+  },
+  "model": "vmaf_phone",
+  "metrics": {
+    "vmaf": {
+      "score": 92.34409431238055,
+      "mean": 92.1553337605896,
+      "median": 92.34409431238055,
+      "harmonic_mean": 91.92710573546564,
+      "min": 61.22389398613025,
+      "max": 100,
+      "segments": [
+        {
+          "time_start": 0.0,
+          "time_end": 3.0,
+          "time_label": "0s",
+          "median": 91.08,
+          "mean": 89.43,
+          "min": 61.22,
+          "max": 96.49,
+          "frame_count": 72
+        },
+        {
+          "time_start": 3.0,
+          "time_end": 6.0,
+          "time_label": "3s",
+          "median": 86.37,
+          "mean": 86.89,
+          "min": 78.58,
+          "max": 96.44,
+          "frame_count": 72
+        },
+        {
+          "time_start": 6.0,
+          "time_end": 9.0,
+          "time_label": "6s",
+          "median": 85.6,
+          "mean": 85.7,
+          "min": 81.53,
+          "max": 91.31,
+          "frame_count": 72
+        },
+        {
+          "time_start": 9.0,
+          "time_end": 12.0,
+          "time_label": "9s",
+          "median": 88.97,
+          "mean": 89.4,
+          "min": 86.55,
+          "max": 96.15,
+          "frame_count": 72
+        },
+        {
+          "time_start": 12.0,
+          "time_end": 15.0,
+          "time_label": "12s",
+          "median": 94.22,
+          "mean": 94.32,
+          "min": 91.74,
+          "max": 97.07,
+          "frame_count": 72
+        },
+        {
+          "time_start": 15.0,
+          "time_end": 18.0,
+          "time_label": "15s",
+          "median": 91.66,
+          "mean": 91.57,
+          "min": 88.53,
+          "max": 95.9,
+          "frame_count": 72
+        },
+        {
+          "time_start": 18.0,
+          "time_end": 21.0,
+          "time_label": "18s",
+          "median": 91.46,
+          "mean": 90.97,
+          "min": 86.93,
+          "max": 93.75,
+          "frame_count": 72
+        },
+        {
+          "time_start": 21.0,
+          "time_end": 24.0,
+          "time_label": "21s",
+          "median": 91.58,
+          "mean": 90.6,
+          "min": 86.29,
+          "max": 96.66,
+          "frame_count": 72
+        },
+        {
+          "time_start": 24.0,
+          "time_end": 27.0,
+          "time_label": "24s",
+          "median": 91.35,
+          "mean": 91.19,
+          "min": 87.25,
+          "max": 93.49,
+          "frame_count": 72
+        },
+        {
+          "time_start": 27.0,
+          "time_end": 30.0,
+          "time_label": "27s",
+          "median": 92.05,
+          "mean": 92.13,
+          "min": 90.08,
+          "max": 94.67,
+          "frame_count": 72
+        },
+        {
+          "time_start": 30.0,
+          "time_end": 33.0,
+          "time_label": "30s",
+          "median": 92.01,
+          "mean": 92.2,
+          "min": 90.04,
+          "max": 96.96,
+          "frame_count": 72
+        },
+        {
+          "time_start": 33.0,
+          "time_end": 36.0,
+          "time_label": "33s",
+          "median": 92.19,
+          "mean": 92.41,
+          "min": 86.7,
+          "max": 97.84,
+          "frame_count": 72
+        },
+        {
+          "time_start": 36.0,
+          "time_end": 39.0,
+          "time_label": "36s",
+          "median": 96.43,
+          "mean": 96.43,
+          "min": 91.81,
+          "max": 100,
+          "frame_count": 72
+        },
+        {
+          "time_start": 39.0,
+          "time_end": 42.0,
+          "time_label": "39s",
+          "median": 99.07,
+          "mean": 98.55,
+          "min": 93.75,
+          "max": 100,
+          "frame_count": 72
+        },
+        {
+          "time_start": 42.0,
+          "time_end": 45.0,
+          "time_label": "42s",
+          "median": 94.27,
+          "mean": 94.78,
+          "min": 92.23,
+          "max": 99.16,
+          "frame_count": 72
+        },
+        {
+          "time_start": 45.0,
+          "time_end": 48.0,
+          "time_label": "45s",
+          "median": 94.32,
+          "mean": 94.51,
+          "min": 92.14,
+          "max": 98.24,
+          "frame_count": 72
+        },
+        {
+          "time_start": 48.0,
+          "time_end": 51.0,
+          "time_label": "48s",
+          "median": 92.63,
+          "mean": 92.94,
+          "min": 90.49,
+          "max": 95.04,
+          "frame_count": 72
+        },
+        {
+          "time_start": 51.0,
+          "time_end": 54.0,
+          "time_label": "51s",
+          "median": 92.2,
+          "mean": 92.6,
+          "min": 89.68,
+          "max": 95.56,
+          "frame_count": 72
+        },
+        {
+          "time_start": 54.0,
+          "time_end": 57.0,
+          "time_label": "54s",
+          "median": 91.11,
+          "mean": 91.2,
+          "min": 89.61,
+          "max": 94.26,
+          "frame_count": 72
+        },
+        {
+          "time_start": 57.0,
+          "time_end": 60.0,
+          "time_label": "57s",
+          "median": 92.13,
+          "mean": 92.45,
+          "min": 90.98,
+          "max": 96.72,
+          "frame_count": 72
+        },
+        {
+          "time_start": 60.0,
+          "time_end": 63.0,
+          "time_label": "60s",
+          "median": 93.85,
+          "mean": 93.83,
+          "min": 91.81,
+          "max": 95.71,
+          "frame_count": 72
+        },
+        {
+          "time_start": 63.0,
+          "time_end": 66.0,
+          "time_label": "63s",
+          "median": 94.13,
+          "mean": 94.32,
+          "min": 92.43,
+          "max": 96.93,
+          "frame_count": 72
+        },
+        {
+          "time_start": 66.0,
+          "time_end": 69.0,
+          "time_label": "66s",
+          "median": 93.79,
+          "mean": 93.82,
+          "min": 92.16,
+          "max": 96.64,
+          "frame_count": 72
+        },
+        {
+          "time_start": 69.0,
+          "time_end": 72.0,
+          "time_label": "69s",
+          "median": 93.7,
+          "mean": 93.69,
+          "min": 91.45,
+          "max": 97.88,
+          "frame_count": 72
+        },
+        {
+          "time_start": 72.0,
+          "time_end": 75.0,
+          "time_label": "72s",
+          "median": 95.02,
+          "mean": 95.11,
+          "min": 92.35,
+          "max": 97.24,
+          "frame_count": 72
+        },
+        {
+          "time_start": 75.0,
+          "time_end": 78.0,
+          "time_label": "75s",
+          "median": 94.18,
+          "mean": 94.23,
+          "min": 92.16,
+          "max": 97.29,
+          "frame_count": 72
+        },
+        {
+          "time_start": 78.0,
+          "time_end": 81.0,
+          "time_label": "78s",
+          "median": 93.82,
+          "mean": 94.08,
+          "min": 91.89,
+          "max": 96.29,
+          "frame_count": 72
+        },
+        {
+          "time_start": 81.0,
+          "time_end": 84.0,
+          "time_label": "81s",
+          "median": 94.28,
+          "mean": 94.39,
+          "min": 91.24,
+          "max": 97.83,
+          "frame_count": 72
+        },
+        {
+          "time_start": 84.0,
+          "time_end": 87.0,
+          "time_label": "84s",
+          "median": 95.04,
+          "mean": 95.01,
+          "min": 91.43,
+          "max": 98.76,
+          "frame_count": 72
+        },
+        {
+          "time_start": 87.0,
+          "time_end": 90.0,
+          "time_label": "87s",
+          "median": 93.68,
+          "mean": 93.7,
+          "min": 90.94,
+          "max": 97.25,
+          "frame_count": 72
+        },
+        {
+          "time_start": 90.0,
+          "time_end": 93.0,
+          "time_label": "90s",
+          "median": 91.78,
+          "mean": 92.18,
+          "min": 87.08,
+          "max": 99.11,
+          "frame_count": 72
+        },
+        {
+          "time_start": 93.0,
+          "time_end": 96.0,
+          "time_label": "93s",
+          "median": 91.14,
+          "mean": 91.64,
+          "min": 87.15,
+          "max": 96.43,
+          "frame_count": 72
+        },
+        {
+          "time_start": 96.0,
+          "time_end": 99.0,
+          "time_label": "96s",
+          "median": 94.53,
+          "mean": 94.46,
+          "min": 89.87,
+          "max": 98.81,
+          "frame_count": 72
+        },
+        {
+          "time_start": 99.0,
+          "time_end": 102.0,
+          "time_label": "99s",
+          "median": 94.47,
+          "mean": 94.36,
+          "min": 89.49,
+          "max": 98.36,
+          "frame_count": 72
+        },
+        {
+          "time_start": 102.0,
+          "time_end": 105.0,
+          "time_label": "102s",
+          "median": 91.1,
+          "mean": 91.07,
+          "min": 84.96,
+          "max": 96.02,
+          "frame_count": 72
+        },
+        {
+          "time_start": 105.0,
+          "time_end": 108.0,
+          "time_label": "105s",
+          "median": 92.09,
+          "mean": 92.11,
+          "min": 87.49,
+          "max": 98.27,
+          "frame_count": 72
+        },
+        {
+          "time_start": 108.0,
+          "time_end": 111.0,
+          "time_label": "108s",
+          "median": 93.39,
+          "mean": 93.36,
+          "min": 87.0,
+          "max": 98.45,
+          "frame_count": 72
+        },
+        {
+          "time_start": 111.0,
+          "time_end": 114.0,
+          "time_label": "111s",
+          "median": 91.86,
+          "mean": 92.08,
+          "min": 88.94,
+          "max": 96.57,
+          "frame_count": 72
+        },
+        {
+          "time_start": 114.0,
+          "time_end": 117.0,
+          "time_label": "114s",
+          "median": 91.98,
+          "mean": 92.35,
+          "min": 89.9,
+          "max": 97.33,
+          "frame_count": 72
+        },
+        {
+          "time_start": 117.0,
+          "time_end": 120.0,
+          "time_label": "117s",
+          "median": 95.08,
+          "mean": 95.21,
+          "min": 91.4,
+          "max": 99.67,
+          "frame_count": 72
+        },
+        {
+          "time_start": 120.0,
+          "time_end": 123.0,
+          "time_label": "120s",
+          "median": 93.25,
+          "mean": 93.37,
+          "min": 91.33,
+          "max": 96.06,
+          "frame_count": 72
+        },
+        {
+          "time_start": 123.0,
+          "time_end": 126.0,
+          "time_label": "123s",
+          "median": 93.69,
+          "mean": 93.69,
+          "min": 88.84,
+          "max": 98.74,
+          "frame_count": 72
+        },
+        {
+          "time_start": 126.0,
+          "time_end": 129.0,
+          "time_label": "126s",
+          "median": 92.21,
+          "mean": 92.33,
+          "min": 88.95,
+          "max": 96.44,
+          "frame_count": 72
+        },
+        {
+          "time_start": 129.0,
+          "time_end": 132.0,
+          "time_label": "129s",
+          "median": 89.88,
+          "mean": 89.72,
+          "min": 82.43,
+          "max": 96.77,
+          "frame_count": 72
+        },
+        {
+          "time_start": 132.0,
+          "time_end": 135.0,
+          "time_label": "132s",
+          "median": 89.76,
+          "mean": 90.51,
+          "min": 84.39,
+          "max": 99.39,
+          "frame_count": 72
+        },
+        {
+          "time_start": 135.0,
+          "time_end": 138.0,
+          "time_label": "135s",
+          "median": 93.06,
+          "mean": 92.75,
+          "min": 86.76,
+          "max": 98.54,
+          "frame_count": 72
+        },
+        {
+          "time_start": 138.0,
+          "time_end": 141.0,
+          "time_label": "138s",
+          "median": 91.86,
+          "mean": 92.06,
+          "min": 84.09,
+          "max": 100,
+          "frame_count": 72
+        },
+        {
+          "time_start": 141.0,
+          "time_end": 144.0,
+          "time_label": "141s",
+          "median": 86.46,
+          "mean": 86.68,
+          "min": 84.22,
+          "max": 88.88,
+          "frame_count": 72
+        },
+        {
+          "time_start": 144.0,
+          "time_end": 147.0,
+          "time_label": "144s",
+          "median": 87.58,
+          "mean": 88.12,
+          "min": 84.72,
+          "max": 96.0,
+          "frame_count": 72
+        },
+        {
+          "time_start": 147.0,
+          "time_end": 150.0,
+          "time_label": "147s",
+          "median": 87.32,
+          "mean": 87.83,
+          "min": 83.47,
+          "max": 93.91,
+          "frame_count": 72
+        },
+        {
+          "time_start": 150.0,
+          "time_end": 153.0,
+          "time_label": "150s",
+          "median": 86.77,
+          "mean": 87.22,
+          "min": 81.81,
+          "max": 95.3,
+          "frame_count": 72
+        },
+        {
+          "time_start": 153.0,
+          "time_end": 156.0,
+          "time_label": "153s",
+          "median": 89.18,
+          "mean": 89.4,
+          "min": 85.58,
+          "max": 93.86,
+          "frame_count": 72
+        },
+        {
+          "time_start": 156.0,
+          "time_end": 159.0,
+          "time_label": "156s",
+          "median": 90.76,
+          "mean": 91.2,
+          "min": 86.55,
+          "max": 96.95,
+          "frame_count": 72
+        },
+        {
+          "time_start": 159.0,
+          "time_end": 162.0,
+          "time_label": "159s",
+          "median": 90.57,
+          "mean": 90.75,
+          "min": 87.92,
+          "max": 93.39,
+          "frame_count": 72
+        },
+        {
+          "time_start": 162.0,
+          "time_end": 165.0,
+          "time_label": "162s",
+          "median": 90.23,
+          "mean": 90.54,
+          "min": 87.81,
+          "max": 93.02,
+          "frame_count": 72
+        },
+        {
+          "time_start": 165.0,
+          "time_end": 168.0,
+          "time_label": "165s",
+          "median": 89.79,
+          "mean": 89.76,
+          "min": 86.34,
+          "max": 95.8,
+          "frame_count": 72
+        },
+        {
+          "time_start": 168.0,
+          "time_end": 171.0,
+          "time_label": "168s",
+          "median": 90.66,
+          "mean": 91.36,
+          "min": 87.8,
+          "max": 97.3,
+          "frame_count": 72
+        },
+        {
+          "time_start": 171.0,
+          "time_end": 174.0,
+          "time_label": "171s",
+          "median": 93.18,
+          "mean": 93.24,
+          "min": 90.81,
+          "max": 95.95,
+          "frame_count": 72
+        },
+        {
+          "time_start": 174.0,
+          "time_end": 177.0,
+          "time_label": "174s",
+          "median": 88.69,
+          "mean": 89.03,
+          "min": 85.76,
+          "max": 93.4,
+          "frame_count": 72
+        },
+        {
+          "time_start": 177.0,
+          "time_end": 180.0,
+          "time_label": "177s",
+          "median": 87.23,
+          "mean": 87.45,
+          "min": 85.0,
+          "max": 90.09,
+          "frame_count": 72
+        },
+        {
+          "time_start": 180.0,
+          "time_end": 183.0,
+          "time_label": "180s",
+          "median": 89.45,
+          "mean": 90.05,
+          "min": 85.79,
+          "max": 96.66,
+          "frame_count": 72
+        },
+        {
+          "time_start": 183.0,
+          "time_end": 183.96,
+          "time_label": "183s",
+          "median": 97.09,
+          "mean": 96.7,
+          "min": 94.46,
+          "max": 98.65,
+          "frame_count": 23
+        }
+      ]
+    },
+    "psnr": {
+      "y": 38.552144,
+      "cb": 46.290986,
+      "cr": 45.394542
+    },
+    "ssim": 0.989451
+  },
+  "bitrate_analysis": {
+    "reference_mbps": 34.99,
+    "distorted_mbps": 0.54,
+    "reduction_percent": 98.4,
+    "efficiency_vmaf_per_mbps": 169.5,
+    "savings_mbps": 34.45,
+    "reference_bpp": 0.70313,
+    "distorted_bpp": 0.055378,
+    "bpp_quality": "Good"
+  },
+  "frame_count": 4415
+}

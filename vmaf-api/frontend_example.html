@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMAF Testing - Frontend Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .s3-url-display {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #495057;
+        }
+
+        .s3-url-display.has-url {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .vmaf-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .vmaf-badge.yes {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .vmaf-badge.no {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .api-url {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .api-url code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎬 VMAF Testing</h1>
+            <p class="subtitle">Select show and episode to get S3 URL and run quality tests</p>
+
+            <div class="api-url">
+                <strong>⚠️ API Server:</strong> Make sure FastAPI is running at <code>http://localhost:8000</code>
+            </div>
+
+            <!-- Step 1: Search and Select Show -->
+            <div style="margin-top: 30px;">
+                <label for="show-search">1. Search Shows</label>
+                <input
+                    type="text"
+                    id="show-search"
+                    placeholder="🔍 Type to search shows..."
+                    style="margin-bottom: 10px;"
+                >
+                <label for="show-select">
+                    Select Show <span id="show-count" style="color: #666; font-weight: normal;"></span>
+                </label>
+                <select id="show-select">
+                    <option value="">Loading shows...</option>
+                </select>
+            </div>
+
+            <!-- Step 2: Select Episode -->
+            <div>
+                <label for="episode-select">2. Select Episode</label>
+                <select id="episode-select" disabled>
+                    <option value="">Select a show first</option>
+                </select>
+            </div>
+
+            <!-- Step 3: Display S3 URL -->
+            <div>
+                <label>3. S3 URL</label>
+                <div id="s3-url-display" class="s3-url-display">
+                    Select an episode to view S3 URL
+                </div>
+            </div>
+
+            <!-- Step 4: Manual S3 URL Input (if not found) -->
+            <div id="manual-s3-input" style="display: none;">
+                <label for="manual-s3-url">Or Enter S3 URL Manually</label>
+                <input
+                    type="text"
+                    id="manual-s3-url"
+                    placeholder="https://s3.amazonaws.com/bucket/video.mp4"
+                >
+            </div>
+
+            <!-- Run Tests Button -->
+            <button id="run-tests-btn" class="button" disabled>
+                Run VMAF Tests (18 tests × 2 codecs)
+            </button>
+
+            <!-- Status Messages -->
+            <div id="status" class="status"></div>
+        </div>
+
+        <!-- Results Display -->
+        <div id="results-card" class="card" style="display: none;">
+            <h2>📊 VMAF Results</h2>
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let selectedShow = null;
+        let selectedEpisode = null;
+        let s3Url = null;
+
+        // Store all shows for filtering
+        let allShows = [];
+
+        // Load shows on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadShows();
+            setupSearchFilter();
+        });
+
+        // Setup search filter
+        function setupSearchFilter() {
+            const searchInput = document.getElementById('show-search');
+            const select = document.getElementById('show-select');
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const countSpan = document.getElementById('show-count');
+
+                // Clear and repopulate select
+                select.innerHTML = '<option value="">Select a show...</option>';
+
+                // Filter shows by title, slug, or description
+                const filtered = allShows.filter(show => {
+                    const title = (show.title || '').toLowerCase();
+                    const slug = (show.slug || '').toLowerCase();
+                    const description = (show.description || '').toLowerCase();
+
+                    return title.includes(searchTerm) ||
+                           slug.includes(searchTerm) ||
+                           description.includes(searchTerm);
+                });
+
+                // Add filtered shows to select
+                filtered.forEach(show => {
+                    const option = document.createElement('option');
+                    option.value = show.id;
+                    option.textContent = `${show.title} (${show.episode_count} episodes)`;
+                    option.dataset.show = JSON.stringify(show);
+                    select.appendChild(option);
+                });
+
+                // Update count display
+                if (searchTerm) {
+                    countSpan.textContent = `(${filtered.length} found)`;
+                    if (filtered.length === 0) {
+                        select.innerHTML = `<option value="">No shows found for "${searchTerm}"</option>`;
+                        countSpan.textContent = '(0 found)';
+                    } else if (filtered.length === 1) {
+                        // Auto-select if only one match
+                        select.selectedIndex = 1;
+                        // Trigger change event to load episodes
+                        select.dispatchEvent(new Event('change'));
+                    }
+                } else {
+                    countSpan.textContent = `(${allShows.length} total)`;
+                }
+            });
+        }
+
+        // Load shows from API
+        async function loadShows() {
+            try {
+                const response = await fetch(`${API_BASE}/api/shows?limit=200`);
+                const shows = await response.json();
+
+                // Store all shows for filtering
+                allShows = shows;
+
+                const select = document.getElementById('show-select');
+                select.innerHTML = '<option value="">Select a show...</option>';
+
+                shows.forEach(show => {
+                    const option = document.createElement('option');
+                    option.value = show.id;
+                    option.textContent = `${show.title} (${show.episode_count} episodes)`;
+                    option.dataset.show = JSON.stringify(show);
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                showStatus('Error loading shows: ' + error.message, 'error');
+            }
+        }
+
+        // When show is selected
+        document.getElementById('show-select').addEventListener('change', async (e) => {
+            const showId = e.target.value;
+            if (!showId) return;
+
+            selectedShow = JSON.parse(e.target.options[e.target.selectedIndex].dataset.show);
+            await loadEpisodes(showId);
+        });
+
+        // Load episodes for selected show
+        async function loadEpisodes(showId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/shows/${showId}/episodes`);
+                const episodes = await response.json();
+
+                const select = document.getElementById('episode-select');
+                select.innerHTML = '<option value="">Select an episode...</option>';
+                select.disabled = false;
+
+                episodes.forEach(ep => {
+                    const option = document.createElement('option');
+                    option.value = ep.episode_number;
+                    option.textContent = `Episode ${ep.episode_number}: ${ep.title}`;
+                    option.dataset.episode = JSON.stringify(ep);
+
+                    if (ep.has_vmaf_data) {
+                        option.textContent += ' ✓ VMAF';
+                    }
+
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                showStatus('Error loading episodes: ' + error.message, 'error');
+            }
+        }
+
+        // When episode is selected
+        document.getElementById('episode-select').addEventListener('change', async (e) => {
+            const episodeNum = parseInt(e.target.value);
+            if (!episodeNum) return;
+
+            selectedEpisode = JSON.parse(e.target.options[e.target.selectedIndex].dataset.episode);
+            await loadS3Url(selectedShow.id, episodeNum);
+        });
+
+        // Load S3 URL for selected episode
+        async function loadS3Url(showId, episodeNumber) {
+            try {
+                const response = await fetch(`${API_BASE}/api/episodes/${showId}/${episodeNumber}/s3-url`);
+                const data = await response.json();
+
+                const display = document.getElementById('s3-url-display');
+                const manualInput = document.getElementById('manual-s3-input');
+                const runBtn = document.getElementById('run-tests-btn');
+
+                if (data.s3_url) {
+                    // S3 URL found
+                    s3Url = data.s3_url;
+                    display.textContent = data.s3_url;
+                    display.classList.add('has-url');
+                    manualInput.style.display = 'none';
+                    runBtn.disabled = false;
+
+                    if (data.has_vmaf_data) {
+                        showStatus(`✅ ${data.message}`, 'success');
+                    } else {
+                        showStatus(`ℹ️ ${data.message}`, 'info');
+                    }
+                } else {
+                    // No S3 URL found
+                    display.textContent = 'No S3 URL found in database';
+                    display.classList.remove('has-url');
+                    manualInput.style.display = 'block';
+                    runBtn.disabled = false;
+                    showStatus(`⚠️ ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showStatus('Error loading S3 URL: ' + error.message, 'error');
+            }
+        }
+
+        // Run VMAF tests
+        document.getElementById('run-tests-btn').addEventListener('click', async () => {
+            const manualS3 = document.getElementById('manual-s3-url').value;
+            const finalS3Url = manualS3 || s3Url;
+
+            if (!finalS3Url) {
+                showStatus('Please provide an S3 URL', 'error');
+                return;
+            }
+
+            if (!selectedShow || !selectedEpisode) {
+                showStatus('Please select a show and episode', 'error');
+                return;
+            }
+
+            try {
+                showStatus('Starting VMAF tests...', 'info');
+                document.getElementById('run-tests-btn').disabled = true;
+
+                const response = await fetch(`${API_BASE}/api/vmaf/test`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        show_id: selectedShow.id,
+                        show_title: selectedShow.title,
+                        episode_number: selectedEpisode.episode_number,
+                        s3_url: finalS3Url
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus(
+                        `✅ ${data.message}<br>Job ID: ${data.job_id}<br>Estimated time: ${data.estimated_duration_minutes} minutes`,
+                        'success'
+                    );
+
+                    // Poll for status
+                    pollJobStatus(data.job_id);
+                } else {
+                    showStatus('Error: ' + data.detail, 'error');
+                    document.getElementById('run-tests-btn').disabled = false;
+                }
+            } catch (error) {
+                showStatus('Error starting tests: ' + error.message, 'error');
+                document.getElementById('run-tests-btn').disabled = false;
+            }
+        });
+
+        // Poll job status
+        async function pollJobStatus(jobId) {
+            const interval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${API_BASE}/api/vmaf/status/${jobId}`);
+                    const status = await response.json();
+
+                    if (status.status === 'completed') {
+                        clearInterval(interval);
+                        showStatus(`✅ Tests completed! Loading results...`, 'success');
+                        await loadResults(selectedShow.id, selectedEpisode.episode_number);
+                        document.getElementById('run-tests-btn').disabled = false;
+                    } else if (status.status === 'failed') {
+                        clearInterval(interval);
+                        showStatus(`❌ Tests failed: ${status.error}`, 'error');
+                        document.getElementById('run-tests-btn').disabled = false;
+                    } else {
+                        showStatus(
+                            `⏳ ${status.message}<br>Progress: ${status.progress}%`,
+                            'info'
+                        );
+                    }
+                } catch (error) {
+                    clearInterval(interval);
+                    showStatus('Error checking status: ' + error.message, 'error');
+                }
+            }, 5000); // Check every 5 seconds
+        }
+
+        // Load and display results
+        async function loadResults(showId, episodeNumber) {
+            try {
+                const response = await fetch(`${API_BASE}/api/vmaf/results/${showId}/${episodeNumber}`);
+                const data = await response.json();
+
+                const resultsCard = document.getElementById('results-card');
+                const resultsContent = document.getElementById('results-content');
+
+                let html = `
+                    <h3>${data.show_title} - Episode ${data.episode_number}</h3>
+                    <p><strong>Total Tests:</strong> ${data.total_tests}</p>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <thead>
+                            <tr style="background: #f8f9fa; text-align: left;">
+                                <th style="padding: 12px;">Resolution</th>
+                                <th style="padding: 12px;">Codec</th>
+                                <th style="padding: 12px;">Bitrate</th>
+                                <th style="padding: 12px;">VMAF</th>
+                                <th style="padding: 12px;">Quality</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                data.results.forEach(r => {
+                    const qualityColor =
+                        r.quality_rating === 'Excellent' ? '#28a745' :
+                        r.quality_rating === 'Good' ? '#ffc107' :
+                        r.quality_rating === 'Fair' ? '#fd7e14' : '#dc3545';
+
+                    html += `
+                        <tr style="border-bottom: 1px solid #dee2e6;">
+                            <td style="padding: 12px;">${r.resolution}</td>
+                            <td style="padding: 12px;">${r.codec}</td>
+                            <td style="padding: 12px;">${r.bitrate_mbps} Mbps</td>
+                            <td style="padding: 12px; font-weight: 600;">${r.vmaf_score.toFixed(2)}</td>
+                            <td style="padding: 12px;">
+                                <span style="color: ${qualityColor}; font-weight: 600;">
+                                    ${r.quality_rating}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += '</tbody></table>';
+                resultsContent.innerHTML = html;
+                resultsCard.style.display = 'block';
+            } catch (error) {
+                showStatus('Error loading results: ' + error.message, 'error');
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.innerHTML = message;
+            status.className = `status show ${type}`;
+        }
+    </script>
+</body>
+</html>

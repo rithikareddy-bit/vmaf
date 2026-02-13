@@ -1,0 +1,26 @@
+# VMAF Calculator Dependencies
+
+# Web Framework
+flask>=2.0.0
+werkzeug>=2.0.0
+
+# Core
+numpy>=1.18.2,<2.0.0
+scipy>=1.4.1
+
+# Video/Image processing
+opencv-python>=4.5.0
+scikit-image>=0.16.2
+
+# Data handling
+pandas>=1.0.3
+
+# Progress and CLI
+tqdm>=4.50.0
+click>=8.0.0
+
+# HTTP requests (for M3U8 URL handling)
+requests>=2.25.0
+
+# JSON output formatting
+jsonschema>=4.0.0
