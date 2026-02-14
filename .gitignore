@@ -14,3 +14,7 @@ build/
 dist/
 vmaf_output.xml
 compile_commands.json
+
+# Video files and uploads
+*.mp4
+vmaf_calculator/uploads/
